@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lumenia</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Cormorant+Garamond:ital,wght@1,400;1,600&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0D0818;--bg2:#130D24;
+  --surface:rgba(255,255,255,.05);--surface2:rgba(255,255,255,.08);
+  --accent:#A78BFA;--accent2:#F472B6;
+  --ink:#F0EBF8;--muted:#9D8FBE;
+  --border:rgba(167,139,250,.2);
+  --tag-bg:rgba(167,139,250,.15);--tag-txt:#C4B5FD;
+}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(13,8,24,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;background:linear-gradient(135deg,#A78BFA,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.nav-links{display:flex;gap:.3rem;}
+.nav-btn{padding:.38rem .95rem;border-radius:8px;border:none;background:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.nav-btn:hover{color:var(--accent);background:var(--surface2);}
+.nav-btn.active{background:var(--surface2);color:var(--accent);}
+.heart-nav{color:var(--accent2)!important;}
+.heart-count{display:inline-flex;align-items:center;justify-content:center;background:var(--accent2);color:#fff;border-radius:999px;font-size:.6rem;font-weight:700;min-width:16px;height:16px;padding:0 4px;margin-left:3px;}
+
+.hero-glow{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none;z-index:0;}
+.glow1{width:500px;height:500px;background:radial-gradient(circle,rgba(109,40,217,.28),transparent 70%);top:-100px;left:-100px;}
+.glow2{width:400px;height:400px;background:radial-gradient(circle,rgba(190,24,93,.2),transparent 70%);top:200px;right:-80px;}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:7rem 2.5rem 4rem;max-width:1200px;margin:0 auto;gap:4rem;position:relative;flex-wrap:wrap;}
+.hero-inner{flex:1;min-width:300px;position:relative;z-index:1;}
+.hero-eyebrow{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:1.2rem;}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,5.5vw,4.4rem);font-weight:700;line-height:1.08;color:var(--ink);margin-bottom:1.4rem;}
+.romantic{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:1.18em;background:linear-gradient(135deg,#A78BFA,#F472B6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1rem;color:var(--muted);line-height:1.75;margin-bottom:2.5rem;max-width:460px;}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;}
+.cta-main{padding:.85rem 2rem;background:linear-gradient(135deg,#6D28D9,#BE185D);color:#fff;border:none;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;cursor:pointer;transition:all .2s;box-shadow:0 4px 24px rgba(109,40,217,.4);}
+.cta-main:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(109,40,217,.5);}
+.cta-sec{padding:.85rem 1.6rem;background:var(--surface2);border:1px solid var(--border);color:var(--ink);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.92rem;cursor:pointer;transition:all .2s;}
+.cta-sec:hover{border-color:var(--accent);color:var(--accent);}
+
+.hero-books{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:1rem;
+  flex:0 0 320px;
+  width:320px;
+  position:relative;z-index:1;
+  align-items:start;
+}
+.hero-book{
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 8px 30px rgba(0,0,0,.5);
+  border:1px solid var(--border);
+  transition:transform .3s;
+  position:relative;
+  background:#1a0f35;
+  aspect-ratio:2/3;
+  width:100%;
+}
+/* Rechte Spalte: nach oben versetzt */
+.hero-book:nth-child(1){ margin-top:0; }
+.hero-book:nth-child(2){ margin-top:-60px; }
+.hero-book:nth-child(3){ margin-top:0; }
+.hero-book:nth-child(4){ margin-top:-60px; }
+.hero-book:hover{transform:translateY(-4px);}
+.hero-book img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:contain;
+  object-position:center center;
+  display:block;
+}
+
+.shelf-section{max-width:1100px;margin:4rem auto 0;padding:0 2rem;}
+.shelf-head{margin-bottom:1.5rem;}
+.shelf-eyebrow{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.4rem;}
+.shelf-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink);}
+.shelf-title em{font-style:italic;color:var(--accent2);}
+
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:1.4rem;}
+.buchkarte{border-radius:14px;overflow:hidden;cursor:pointer;background:var(--surface);border:1px solid var(--border);transition:transform .22s,box-shadow .22s;animation:fadeIn .35s ease both;position:relative;display:flex;flex-direction:column;}
+.buchkarte:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 40px rgba(109,40,217,.25);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.preorder-badge{position:absolute;top:.6rem;left:.6rem;z-index:2;background:linear-gradient(135deg,#6D28D9,#BE185D);color:#fff;font-size:.56rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.2rem .55rem;border-radius:999px;}
+
+.cover-wrap{width:100%;padding-top:150%;position:relative;overflow:hidden;flex-shrink:0;background:#1a0f35;}
+.cover-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;}
+
+.buch-body{padding:.9rem;flex:1;}
+.buch-tag{display:inline-block;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;background:var(--tag-bg);color:var(--tag-txt);padding:.18rem .55rem;border-radius:999px;margin-bottom:.4rem;font-weight:500;}
+.buch-titel{font-family:'Playfair Display',serif;font-size:.95rem;line-height:1.3;color:var(--ink);margin-bottom:.2rem;}
+.buch-autor{font-size:.72rem;color:var(--muted);}
+.heart-btn{position:absolute;top:.6rem;right:.6rem;z-index:2;width:32px;height:32px;border-radius:50%;background:rgba(13,8,24,.75);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:transform .2s;color:var(--muted);}
+.heart-btn:hover{transform:scale(1.2);}
+.heart-btn.gemerkt{color:var(--accent2);}
+.leer-msg{grid-column:1/-1;text-align:center;color:var(--muted);font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;padding:3rem 0;}
+
+.page-inner{max-width:1100px;margin:0 auto;padding:6rem 2rem 4rem;}
+
+.flow-wrap{max-width:680px;margin:0 auto;padding:7rem 2rem 4rem;min-height:100vh;display:flex;flex-direction:column;align-items:center;}
+.flow-progress{display:flex;gap:.5rem;margin-bottom:3rem;}
+.flow-dot{width:8px;height:8px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);transition:all .3s;}
+.flow-dot.done{background:var(--accent);border-color:var(--accent);}
+.flow-dot.active{background:linear-gradient(135deg,#A78BFA,#F472B6);border-color:var(--accent2);transform:scale(1.3);}
+.flow-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:2.5rem;width:100%;animation:fadeIn .4s ease;}
+.flow-step-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.8rem;}
+.flow-q{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:var(--ink);line-height:1.2;margin-bottom:.6rem;}
+.flow-sub{font-size:.88rem;color:var(--muted);margin-bottom:1.8rem;line-height:1.6;}
+.flow-options{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.8rem;}
+.flow-opt{padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--border);background:var(--bg2);font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--ink);cursor:pointer;transition:all .18s;}
+.flow-opt:hover{border-color:var(--accent);color:var(--accent);}
+.flow-opt.selected{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:500;}
+.flow-input{width:100%;padding:.65rem 1rem;border:1.5px solid var(--border);border-radius:10px;background:var(--bg2);font-family:'DM Sans',sans-serif;font-size:.88rem;color:var(--ink);outline:none;margin-bottom:1.2rem;}
+.flow-input:focus{border-color:var(--accent);}
+.flow-input::placeholder{color:var(--muted);}
+.flow-btns{display:flex;gap:.8rem;justify-content:space-between;align-items:center;flex-wrap:wrap;}
+.flow-next{padding:.6rem 1.8rem;background:linear-gradient(135deg,#6D28D9,#BE185D);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.flow-next:hover{opacity:.9;transform:translateY(-1px);}
+.flow-skip{padding:.6rem 1rem;background:none;border:1px solid var(--border);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--muted);cursor:pointer;transition:all .2s;}
+.flow-skip:hover{border-color:var(--muted);color:var(--ink);}
+.warning-text{font-size:.78rem;color:var(--accent2);margin-top:-.8rem;margin-bottom:1rem;}
+.summary-grid{display:flex;flex-direction:column;gap:.8rem;margin-bottom:1.8rem;}
+.summary-row{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;background:var(--bg2);border-radius:10px;border:1px solid var(--border);}
+.summary-key{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.summary-val{font-size:.88rem;color:var(--ink);font-weight:500;}
+.summary-val.none{color:var(--muted);font-style:italic;font-weight:400;}
+
+.detail-view{display:none;position:fixed;inset:0;z-index:150;overflow:hidden;}
+.detail-view.active{display:block;}
+.detail-backdrop{position:absolute;inset:0;z-index:0;background-size:cover;background-position:center top;filter:blur(40px) saturate(1.4) brightness(.3);transform:scale(1.1);transition:all .6s;}
+.detail-view.light .detail-backdrop{filter:none!important;transform:none!important;background-image:none!important;background:radial-gradient(ellipse at 15% 25%,rgba(147,112,219,.55) 0%,transparent 50%),radial-gradient(ellipse at 85% 10%,rgba(100,120,220,.4) 0%,transparent 45%),radial-gradient(ellipse at 75% 85%,rgba(219,112,180,.6) 0%,transparent 50%),radial-gradient(ellipse at 5% 75%,rgba(180,100,200,.45) 0%,transparent 45%),#EEE0FF!important;}
+
+.detail-nav{position:absolute;top:0;left:0;right:0;z-index:10;background:rgba(13,8,24,.75);backdrop-filter:blur(16px);border-bottom:1px solid rgba(167,139,250,.2);padding:.9rem 2.5rem;display:flex;align-items:center;justify-content:space-between;}
+.detail-view.light .detail-nav{background:rgba(238,224,255,.85);border-bottom-color:rgba(109,40,217,.15);}
+.detail-nav-right{display:flex;gap:.3rem;}
+.detail-nav-btn{padding:.38rem .95rem;border-radius:8px;border:none;background:none;color:rgba(240,235,248,.6);font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;transition:all .2s;}
+.detail-nav-btn:hover{color:#fff;background:rgba(255,255,255,.1);}
+.detail-view.light .detail-nav-btn{color:rgba(30,16,48,.6);}
+.detail-view.light .detail-nav-btn:hover{color:#1E1030;background:rgba(109,40,217,.1);}
+.detail-nav-close{padding:.38rem .95rem;border-radius:8px;border:1px solid rgba(167,139,250,.3);background:none;color:rgba(240,235,248,.7);font-family:'DM Sans',sans-serif;font-size:.8rem;cursor:pointer;transition:all .2s;}
+.detail-nav-close:hover{border-color:var(--accent);color:#fff;}
+.detail-view.light .detail-nav-close{color:rgba(30,16,48,.6);border-color:rgba(109,40,217,.25);}
+.detail-view.light .detail-nav-close:hover{color:#1E1030;}
+
+.detail-scroll{position:absolute;inset:0;overflow-y:auto;padding-top:60px;}
+.detail-inner{max-width:820px;margin:0 auto;padding:2.5rem 2rem 5rem;position:relative;z-index:1;}
+
+.detail-cover-box{width:100%;border-radius:18px;overflow:hidden;margin-bottom:1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.4);}
+.detail-cover-img-wrap{width:100%;padding-top:55%;position:relative;overflow:hidden;background:#1a0f35;}
+.detail-cover-img-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center center;display:block;}
+.detail-cover-meta{padding:1.4rem 1.8rem 1.6rem;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);}
+.detail-view.light .detail-cover-meta{background:rgba(255,255,255,.6);}
+.detail-cover-title{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:700;color:#fff;line-height:1.15;margin-bottom:.3rem;}
+.detail-view.light .detail-cover-title{color:#1E1030;}
+.detail-cover-autor{color:rgba(255,255,255,.65);font-size:.9rem;}
+.detail-view.light .detail-cover-autor{color:#4B3D63;}
+
+.detail-content{background:rgba(255,255,255,.08);backdrop-filter:blur(12px);border-radius:18px;padding:2.2rem;border:1px solid rgba(255,255,255,.1);}
+.detail-view.light .detail-content{background:rgba(255,255,255,.6);border-color:rgba(109,40,217,.12);}
+.detail-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem;}
+.detail-tag{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(167,139,250,.2);color:#C4B5FD;padding:.22rem .7rem;border-radius:999px;font-weight:500;}
+.detail-view.light .detail-tag{background:#EDE6F6;color:#4C1D95;}
+.detail-trope-badge{font-size:.66rem;background:rgba(244,114,182,.15);color:#F472B6;padding:.22rem .7rem;border-radius:999px;}
+.detail-view.light .detail-trope-badge{background:#FCE7F3;color:#9D174D;}
+.klappentext-label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,235,248,.5);font-weight:500;margin-bottom:.8rem;}
+.detail-view.light .klappentext-label{color:#4B3D63;}
+.klappentext{font-size:.93rem;line-height:1.9;color:#F0EBF8;margin-bottom:2rem;}
+.detail-view.light .klappentext{color:#1E1030;}
+.shop-btns{display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:2rem;}
+.shop-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.6rem 1.3rem;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+.shop-btn.neu{background:linear-gradient(135deg,#6D28D9,#BE185D);color:#fff;}
+.shop-btn.merken-btn{background:rgba(244,114,182,.1);color:#F472B6;border:1px solid rgba(244,114,182,.3);}
+.shop-btn.merken-btn.gemerkt{background:rgba(244,114,182,.2);}
+.detail-view.light .shop-btn.merken-btn{background:rgba(190,24,93,.08);color:#BE185D;border-color:rgba(190,24,93,.2);}
+.shop-btn:hover{opacity:.85;transform:translateY(-1px);}
+.reviews-section{border-top:1px solid rgba(255,255,255,.1);padding-top:1.8rem;}
+.detail-view.light .reviews-section{border-top-color:rgba(109,40,217,.12);}
+.reviews-label{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,235,248,.5);font-weight:500;margin-bottom:1rem;}
+.detail-view.light .reviews-label{color:#4B3D63;}
+.review-card{background:rgba(255,255,255,.06);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem;border:1px solid rgba(255,255,255,.08);}
+.detail-view.light .review-card{background:rgba(255,255,255,.5);border-color:rgba(109,40,217,.1);}
+.review-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem;}
+.review-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;color:#fff;flex-shrink:0;}
+.review-name{font-size:.82rem;font-weight:500;color:#F0EBF8;}
+.detail-view.light .review-name{color:#1E1030;}
+.review-stars{font-size:.78rem;margin-left:auto;}
+.review-text{font-size:.83rem;line-height:1.65;color:rgba(240,235,248,.65);}
+.detail-view.light .review-text{color:#4B3D63;}
+
+.comment-form{margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.08);}
+.detail-view.light .comment-form{border-top-color:rgba(109,40,217,.1);}
+.comment-form-title{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,235,248,.5);font-weight:500;margin-bottom:1rem;}
+.detail-view.light .comment-form-title{color:#4B3D63;}
+.comment-name-input{width:100%;padding:.55rem .9rem;border:1px solid rgba(167,139,250,.25);border-radius:10px;background:rgba(255,255,255,.07);font-family:'DM Sans',sans-serif;font-size:.82rem;color:#F0EBF8;outline:none;margin-bottom:.8rem;}
+.detail-view.light .comment-name-input{background:rgba(255,255,255,.6);color:#1E1030;border-color:rgba(109,40,217,.2);}
+.comment-name-input::placeholder{color:rgba(200,190,220,.45);}
+.detail-view.light .comment-name-input::placeholder{color:#9D8FBE;}
+.stars-select{display:flex;gap:.3rem;margin-bottom:.8rem;}
+.star-btn{background:none;border:none;font-size:1.3rem;cursor:pointer;color:rgba(200,190,220,.3);transition:color .15s;padding:0;line-height:1;}
+.star-btn.on{color:#FBBF24;}
+.comment-textarea{width:100%;padding:.65rem .9rem;border:1px solid rgba(167,139,250,.25);border-radius:10px;background:rgba(255,255,255,.07);font-family:'DM Sans',sans-serif;font-size:.82rem;color:#F0EBF8;outline:none;resize:vertical;min-height:90px;margin-bottom:.8rem;}
+.detail-view.light .comment-textarea{background:rgba(255,255,255,.6);color:#1E1030;border-color:rgba(109,40,217,.2);}
+.comment-textarea::placeholder{color:rgba(200,190,220,.45);}
+.detail-view.light .comment-textarea::placeholder{color:#9D8FBE;}
+.comment-submit{padding:.55rem 1.4rem;background:linear-gradient(135deg,#6D28D9,#BE185D);color:#fff;border:none;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;transition:opacity .2s;}
+.comment-submit:hover{opacity:.88;}
+.comment-success{font-size:.82rem;color:#A78BFA;margin-top:.6rem;display:none;}
+.detail-view.light .comment-success{color:#6D28D9;}
+
+.footer{background:rgba(0,0,0,.25);border-top:1px solid var(--border);padding:3rem 2.5rem 1.5rem;margin-top:5rem;}
+.footer-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2rem;}
+.footer-tagline{font-size:.82rem;color:var(--muted);line-height:1.6;}
+.footer-heading{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.8rem;}
+.footer-col{display:flex;flex-direction:column;gap:.4rem;}
+.footer-col p,.footer-col a{font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .2s;}
+.footer-col a:hover{color:var(--accent);}
+.footer-bottom{max-width:1100px;margin:0 auto;padding-top:1.2rem;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted);text-align:center;}
+
+.modal-overlay{display:none;position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-box{background:#130D24;border:1px solid var(--border);border-radius:18px;padding:2.5rem;max-width:520px;width:90%;max-height:80vh;overflow-y:auto;position:relative;animation:fadeIn .3s ease;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--muted);font-size:1.1rem;cursor:pointer;}
+.modal-close:hover{color:var(--ink);}
+.modal-box h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--ink);margin-bottom:1rem;}
+.modal-box p{font-size:.88rem;color:var(--muted);line-height:1.75;margin-bottom:.6rem;}
+.modal-box h3{font-size:.9rem;color:var(--accent);margin:1rem 0 .4rem;}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+  <div class="nav-logo">Lumenia</div>
+  <div class="nav-links">
+    <button class="nav-btn active" id="navHome" onclick="navAction('home')">Home</button>
+    <button class="nav-btn" id="navFind" onclick="navAction('find')">Find me</button>
+    <button class="nav-btn heart-nav" id="navWish" onclick="navAction('wish')">Wishlist <span class="heart-count" id="heartCount">0</span></button>
+  </div>
+</nav>
+
+<div id="homeView">
+  <section class="hero">
+    <div class="hero-glow glow1"></div>
+    <div class="hero-glow glow2"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Deine persönliche Buchhandlung</p>
+      <h1 class="hero-h1">Finde dein nächstes<br><span class="romantic">Lieblingsbuch</span></h1>
+      <p class="hero-sub">Lumenia bringt Licht in deinen nächsten Lesemoment. Lass dich von deiner Stimmung, deinem Genre oder deinem Lieblingsautor leiten.</p>
+      <div class="hero-cta">
+        <button class="cta-main" onclick="startFlow()">Start</button>
+        <button class="cta-sec" onclick="showBrowse()">Stöbern</button>
+      </div>
+    </div>
+    <div class="hero-books" id="heroBooks"></div>
+  </section>
+  <div id="browseSection" style="display:none">
+    <section class="shelf-section">
+      <div class="shelf-head">
+        <p class="shelf-eyebrow">Gerade im Trend</p>
+        <h2 class="shelf-title" id="trendTitle">Trending <em>Bücher</em></h2>
+      </div>
+      <div class="results-grid" id="trendGrid"></div>
+    </section>
+    <section class="shelf-section" style="margin-top:3rem;padding-bottom:4rem">
+      <div class="shelf-head">
+        <p class="shelf-eyebrow">Bald verfügbar</p>
+        <h2 class="shelf-title">Zum <em>Vorbestellen</em></h2>
+      </div>
+      <div class="results-grid" id="preorderGrid"></div>
+    </section>
+  </div>
+</div>
+
+<div id="findView" style="display:none">
+  <div class="flow-wrap">
+    <div class="flow-progress" id="flowProgress"></div>
+    <div class="flow-card" id="flowCard"></div>
+  </div>
+</div>
+
+<div id="wishView" style="display:none">
+  <div class="page-inner">
+    <p class="shelf-eyebrow">Meine Sammlung</p>
+    <h2 class="shelf-title">Meine <em>Merkliste</em></h2>
+    <div class="results-grid" id="wishGrid" style="margin-top:1.5rem"></div>
+  </div>
+</div>
+
+<div class="detail-view" id="detailView">
+  <div class="detail-backdrop" id="detailBackdrop"></div>
+  <div class="detail-nav">
+    <button class="detail-nav-close" onclick="closeDetail()">← Zurück</button>
+    <div class="detail-nav-right">
+      <button class="detail-nav-btn" onclick="closeDetail();navAction('home')">Home</button>
+      <button class="detail-nav-btn" onclick="closeDetail();navAction('find')">Find me</button>
+      <button class="detail-nav-btn" onclick="closeDetail();navAction('wish')">Wishlist</button>
+    </div>
+  </div>
+  <div class="detail-scroll" id="detailScroll">
+    <div class="detail-inner" id="detailInner"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="findModal" onclick="closeFindModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeFindModal()">✕</button>
+    <h2>Was möchtest du tun?</h2>
+    <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.8rem">Starte den personalisierten Fragebogen oder stöbere direkt in allen Büchern.</p>
+    <div style="display:flex;flex-direction:column;gap:.8rem">
+      <button class="cta-main" style="text-align:center" onclick="closeFindModal();startFlow()">Fragebogen starten</button>
+      <button class="cta-sec" style="text-align:center" onclick="closeFindModal();showBrowse()">Direkt stöbern</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="legalModal" onclick="closeLegalModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeLegalModal()">✕</button>
+    <div id="legalContent"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.3rem;margin-bottom:.6rem">Lumenia</div>
+      <p class="footer-tagline">Deine persönliche Buchempfehlung.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Kontakt</p>
+      <p>Lumenia GmbH (fiktiv)</p>
+      <p>Lesestraße 12, 80333 München</p>
+      <p>hello@lumenia.de</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Rechtliches</p>
+      <a href="#" onclick="showLegal('impressum');return false">Impressum</a>
+      <a href="#" onclick="showLegal('datenschutz');return false">Datenschutz</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Navigation</p>
+      <a href="#" onclick="navAction('home');return false">Home</a>
+      <a href="#" onclick="navAction('find');return false">Find me</a>
+      <a href="#" onclick="navAction('wish');return false">Wishlist</a>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 Lumenia GmbH — Fiktives Prüfungsprojekt.</div>
+</footer>
+
+  <script>
+    const coverColors=[["#2D1B6B","#4C1D95"],["#831843","#9D174D"],["#1E3A5F","#1E40AF"],["#064E3B","#065F46"],["#7C2D12","#92400E"],["#1F2937","#374151"],["#4A1D96","#6D28D9"],["#881337","#9F1239"]];
+
+const tropes=[
+  {id:"enemy-to-lovers",name:"Enemy to Lovers",desc:"Zwei, die sich erst hassen.",genres:["romance","romantasy","dark-romance","new-adult","sport-romance","klassiker"]},
+  {id:"fake-dating",name:"Fake Dating",desc:"Aus einer Lüge wird Liebe.",genres:["romance","new-adult","english"]},
+  {id:"grumpy-sunshine",name:"Grumpy x Sunshine",desc:"Gegensätze ziehen sich an.",genres:["romance","new-adult","sport-romance","english"]},
+  {id:"slow-burn",name:"Slow Burn",desc:"Spannung über Hunderte Seiten.",genres:["fantasy","romantasy","romance","new-adult","drama","klassiker"]},
+  {id:"second-chance",name:"Second Chance",desc:"Alte Liebe, neue Chance.",genres:["romance","new-adult","drama","fantasy"]},
+  {id:"forced-proximity",name:"Forced Proximity",desc:"Kein Entkommen füreinander.",genres:["romance","new-adult","sport-romance","thriller","horror"]},
+  {id:"chosen-one",name:"Chosen One",desc:"Das Schicksal liegt auf einer Schulter.",genres:["fantasy","romantasy","science-fiction","action"]},
+  {id:"forbidden-love",name:"Forbidden Love",desc:"Sie dürfen nicht.",genres:["romance","romantasy","dark-romance","drama","klassiker"]},
+];
+
+function getCoverUrl(id){
+  const covers={
+    "acotar":     "https://covers.openlibrary.org/b/isbn/9781635575569-L.jpg",
+    "windes":     "https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg",
+    "mitternacht":"https://covers.openlibrary.org/b/isbn/9780525559474-L.jpg",
+    "itendsus":   "https://covers.openlibrary.org/b/isbn/9781501110368-L.jpg",
+    "hating":     "https://covers.openlibrary.org/b/isbn/9780062439598-L.jpg",
+    "funny":      "https://covers.openlibrary.org/b/isbn/9780593441282-L.jpg",
+    "twisted":    "https://covers.openlibrary.org/b/isbn/9781728273891-L.jpg",
+    "fault":      "https://covers.openlibrary.org/b/isbn/9780525478812-L.jpg",
+    "icebreaker": "https://covers.openlibrary.org/b/isbn/9781398527041-L.jpg",
+    "schwarm":    "https://covers.openlibrary.org/b/isbn/9783462033458-L.jpg",
+    "girl":       "https://covers.openlibrary.org/b/isbn/9780307949486-L.jpg",
+    "horror1":    "https://covers.openlibrary.org/b/isbn/9781501142970-L.jpg",
+    "sherlock":   "https://covers.openlibrary.org/b/isbn/9780140437713-L.jpg",
+    "hailmary":   "https://covers.openlibrary.org/b/isbn/9780593135204-L.jpg",
+    "schuld":     "https://covers.openlibrary.org/b/isbn/9783257229530-L.jpg",
+    "stolz":      "https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg",
+    "gatsby":     "https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg",
+    "educated":   "https://covers.openlibrary.org/b/isbn/9780399590504-L.jpg",
+    "annefrank":  "https://covers.openlibrary.org/b/isbn/9780553296983-L.jpg",
+    "atomic":     "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
+    "sapiens":    "https://covers.openlibrary.org/b/isbn/9780062316097-L.jpg",
+    "powerless":  "https://covers.openlibrary.org/b/isbn/9781398534360-L.jpg",
+    "normal":     "https://covers.openlibrary.org/b/isbn/9780571334650-L.jpg",
+    "pre1":       "https://covers.openlibrary.org/b/isbn/9781984831927-L.jpg",
+    "pre2":       "https://covers.openlibrary.org/b/isbn/9781250178633-L.jpg",
+  };
+  return covers[id]||null;
+}
+
+function loadCover(el,id,fallback){
+  const url=getCoverUrl(id);
+  el.style.background=fallback;
+  if(!url)return;
+  const img=document.createElement("img");
+  img.onload=()=>{el.style.background="";el.innerHTML="";el.appendChild(img);};
+  img.onerror=()=>{el.style.background=fallback;};
+  img.src=url;
+}
+
+const buecher=[
+  {id:"acotar",titel:"A Court of Thorns and Roses",autor:"Sarah J. Maas",genre:["romantasy","fantasy","english"],stimmung:["traumhaft","wohlfühlen"],tropes:["enemy-to-lovers","slow-burn","forbidden-love"],trending:true,preorder:false,
+   klappentext:"Als die neunzehnjährige Feyre einen Wolf im Wald tötet, ahnt sie nicht, dass sie damit ihr Schicksal besiegelt. Das Tier war kein gewöhnlicher Wolf — es war ein Faerie. Feyre wird von dem mächtigen Fae Tamlin in sein Reich jenseits der Mauer entführt. Was zunächst wie eine Gefangenschaft erscheint, entpuppt sich als etwas viel Gefährlicheres: In dieser Welt voller Schönheit und Grausamkeit beginnt Feyre, sich in ihren Peiniger zu verlieben. Doch eine uralte, dunkle Macht bedroht das Reich der Fae — und nur Feyre kann sie aufhalten.",
+   reviews:[{name:"Lena M.",avatar:"#8B5CF6",sterne:5,text:"Absolutes Meisterwerk! Die Welt der Fae ist so lebendig beschrieben."},{name:"Sophie K.",avatar:"#BE185D",sterne:5,text:"Pflichtlektüre für jeden Fantasy-Fan!"},{name:"Clara B.",avatar:"#065F46",sterne:4,text:"Nimmt wirklich Fahrt auf — ich konnte nicht aufhören."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=a+court+of+thorns+and+roses",color:0},
+
+  {id:"windes",titel:"Der Name des Windes",autor:"Patrick Rothfuss",genre:["fantasy"],stimmung:["traumhaft","langeweile"],tropes:["chosen-one","slow-burn"],trending:true,preorder:false,
+   klappentext:"Es ist die Geschichte von Kvothe — dem berühmtesten Magier seiner Zeit. In drei Tagen erzählt er einem Chronisten sein Leben: die Kindheit bei einer fahrenden Truppe, die Jahre als Straßenjunge, die Universität der Magie — und das dunkle Geheimnis um den Tod seiner Eltern.",
+   reviews:[{name:"Max T.",avatar:"#4C1D95",sterne:5,text:"Das beste Fantasy-Buch, das ich je gelesen habe."},{name:"Felix B.",avatar:"#065F46",sterne:5,text:"Ich bin nach dem ersten Satz nicht mehr losgekommen."},{name:"Paul R.",avatar:"#1F2937",sterne:4,text:"Grandios — nur Buch 3 lässt auf sich warten."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=der+name+des+windes",color:3},
+
+  {id:"mitternacht",titel:"Die Mitternachtsbibliothek",autor:"Matt Haig",genre:["fantasy","drama"],stimmung:["ruehrselig","wohlfühlen","nostalgie"],tropes:["second-chance"],trending:true,preorder:false,
+   klappentext:"Nora Seeds Leben ist gescheitert — zumindest glaubt sie das. In der Nacht zwischen Leben und Tod findet sie eine magische Bibliothek. Jedes Buch enthält ein anderes mögliches Leben. Matt Haig erzählt von der großen Frage, was ein erfülltes Leben ausmacht.",
+   reviews:[{name:"Sarah J.",avatar:"#6D28D9",sterne:5,text:"Dieses Buch hat mir buchstäblich das Leben gerettet."},{name:"Laura M.",avatar:"#BE185D",sterne:5,text:"Wunderschön, tiefgründig und leicht zu lesen."},{name:"Emma K.",avatar:"#065F46",sterne:4,text:"Man fängt an, das eigene Leben mit anderen Augen zu sehen."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=die+mitternachtsbibliothek",color:0},
+
+  {id:"itendsus",titel:"It Ends with Us",autor:"Colleen Hoover",genre:["romance","new-adult","drama"],stimmung:["ruehrselig","wohlfühlen"],tropes:["slow-burn","second-chance"],trending:true,preorder:false,
+   klappentext:"Lily hat sich immer geschworen, nie in einer Beziehung zu landen wie die ihrer Eltern. Als sie den attraktiven Neurochirurgen Ryle kennenlernt, scheint alles perfekt. Doch je tiefer sie in diese Liebe fällt, muss sie sich fragen, ob Liebe allein wirklich ausreicht. Colleen Hoover erzählt mit ungewöhnlicher Ehrlichkeit von häuslicher Gewalt und dem Mut, einen Neuanfang zu wagen.",
+   reviews:[{name:"Mia R.",avatar:"#BE185D",sterne:5,text:"Eines der wichtigsten Bücher, die ich je gelesen habe."},{name:"Jana F.",avatar:"#6D28D9",sterne:5,text:"So roh und ehrlich — absolut umwerfend."},{name:"Tina W.",avatar:"#1E40AF",sterne:4,text:"Nicht leichte Kost, aber unbedingt lesenswert."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=it+ends+with+us",color:1},
+
+  {id:"hating",titel:"The Hating Game",autor:"Sally Thorne",genre:["romance","new-adult","english"],stimmung:["lachen","wohlfühlen"],tropes:["enemy-to-lovers","forced-proximity"],trending:true,preorder:false,
+   klappentext:"Lucy Hutton und Joshua Templeman teilen sich ein Büro — und hassen sich von Herzen. Als eine begehrte Beförderung zwischen ihnen steht, eskaliert ihr Bürokrieg. Doch irgendetwas an Joshs Lächeln lässt Lucy nicht kalt.",
+   reviews:[{name:"Anna S.",avatar:"#BE185D",sterne:5,text:"Ich habe so laut gelacht! Das perfekte Paar."},{name:"Lea P.",avatar:"#065F46",sterne:5,text:"Das ultimative Enemy-to-Lovers Buch."},{name:"Kim H.",avatar:"#92400E",sterne:4,text:"Perfekte Lektüre für einen verregneten Tag."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=the+hating+game",color:2},
+
+  {id:"funny",titel:"Funny Story",autor:"Emily Henry",genre:["romance","english"],stimmung:["lachen","wohlfühlen"],tropes:["fake-dating","forced-proximity","grumpy-sunshine"],trending:false,preorder:false,
+   klappentext:"Daphne hat ihren Verlobten verloren — an seine beste Freundin. Miles hat seine Freundin verloren — an Daphnes Ex. Die Lösung: eine gemeinsame Wohnung. Was als Katastrophe beginnt, wird zu etwas Unerwartetem.",
+   reviews:[{name:"Lara F.",avatar:"#BE185D",sterne:5,text:"Emily Henry kann einfach keine schlechten Bücher schreiben."},{name:"Vera S.",avatar:"#6D28D9",sterne:4,text:"Ich habe mehrfach laut aufgelacht."},{name:"Nele B.",avatar:"#065F46",sterne:5,text:"Mein Lieblingsroman von Emily Henry!"}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=funny+story+emily+henry",color:1},
+
+  {id:"twisted",titel:"Twisted Love",autor:"Ana Huang",genre:["dark-romance","new-adult","english"],stimmung:["traumhaft","langeweile"],tropes:["enemy-to-lovers","forbidden-love","slow-burn"],trending:false,preorder:false,
+   klappentext:"Alex Volkov ist kalt, kontrolliert und gefährlich. Ava Chen ist das Einzige, was er nie haben darf. Als er verspricht, auf sie aufzupassen, ahnt keiner von beiden, wohin das führt.",
+   reviews:[{name:"Lina B.",avatar:"#881337",sterne:5,text:"Alex Volkov ist der dunkle Buchboyfriend schlechthin."},{name:"Maya R.",avatar:"#BE185D",sterne:5,text:"Intense, emotional, addictive."},{name:"Jessi K.",avatar:"#4A1D96",sterne:4,text:"Perfekte Dark Romance."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=twisted+love+ana+huang",color:7},
+
+  {id:"fault",titel:"The Fault in Our Stars",autor:"John Green",genre:["drama","new-adult"],stimmung:["ruehrselig","nostalgie"],tropes:["slow-burn","forbidden-love"],trending:false,preorder:false,
+   klappentext:"Hazel Grace Lancaster ist 16 und hat Krebs. Im Selbsthilfekreis lernt sie Augustus Waters kennen — krebskrank, charmant, wunderschön. Eine Liebesgeschichte, die so ehrlich und schmerzhaft ist, dass man sie nie vergisst.",
+   reviews:[{name:"Katharina S.",avatar:"#BE185D",sterne:5,text:"Ich habe so sehr geweint. Aber es war so schön."},{name:"Leon M.",avatar:"#6D28D9",sterne:5,text:"Ein Buch, das man nie vergisst."},{name:"Tanja R.",avatar:"#065F46",sterne:4,text:"Traurig, witzig, ehrlich."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=the+fault+in+our+stars",color:1},
+
+  {id:"icebreaker",titel:"Icebreaker",autor:"Hannah Grace",genre:["sport-romance","new-adult","english"],stimmung:["lachen","wohlfühlen"],tropes:["enemy-to-lovers","forced-proximity","slow-burn"],trending:true,preorder:false,
+   klappentext:"Anastasia Allen hat ihr Leben dem Eiskunstlauf gewidmet. Als sie das Trainingseis mit dem Eishockeyteam teilen muss, gerät alles aus dem Gleichgewicht — vor allem wegen Nathan Hawkins, dem arroganten Kapitän.",
+   reviews:[{name:"Nina K.",avatar:"#1E40AF",sterne:5,text:"Nathan Hawkins hat mein Herz gestohlen!"},{name:"Alina M.",avatar:"#BE185D",sterne:5,text:"Eines der besten Sportromances überhaupt!"},{name:"Pia S.",avatar:"#065F46",sterne:4,text:"Witzig, romantisch, super unterhaltsam."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=icebreaker+hannah+grace",color:6},
+
+  {id:"schwarm",titel:"Der Schwarm",autor:"Frank Schätzing",genre:["thriller","science-fiction","action"],stimmung:["langeweile","traumhaft"],tropes:[],trending:false,preorder:false,
+   klappentext:"Die Ozeane verhalten sich plötzlich anders. Wale greifen Schiffe an, Würmer fressen Methanhydrat. Frank Schätzing verbindet meisterhaft Wissenschaft, Ökologie und Hochspannung zu einem der erfolgreichsten deutschen Romane.",
+   reviews:[{name:"Robert K.",avatar:"#1E40AF",sterne:5,text:"1000 Seiten, die sich anfühlen wie 100."},{name:"Carla M.",avatar:"#065F46",sterne:4,text:"Wissenschaftlich fundiert und trotzdem spannend."},{name:"Dirk S.",avatar:"#374151",sterne:5,text:"Eines der besten deutschen Bücher überhaupt."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=der+schwarm",color:2},
+
+  {id:"girl",titel:"The Girl with the Dragon Tattoo",autor:"Stieg Larsson",genre:["thriller","krimi","english"],stimmung:["langeweile"],tropes:[],trending:false,preorder:false,
+   klappentext:"Journalist Mikael Blomkvist und die Hackerin Lisbeth Salander ermitteln in einem 40 Jahre alten Vermisstenfall. Stieg Larssons Millennium-Trilogie wurde zum meistverkauften Thriller der Welt.",
+   reviews:[{name:"Stefan H.",avatar:"#374151",sterne:5,text:"Lisbeth Salander ist unvergesslich."},{name:"Brigitte M.",avatar:"#1E40AF",sterne:5,text:"Unglaublich packend."},{name:"Klaus R.",avatar:"#065F46",sterne:4,text:"Ein Meisterwerk des skandinavischen Krimis."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=girl+with+dragon+tattoo",color:5},
+
+  {id:"horror1",titel:"It",autor:"Stephen King",genre:["horror","thriller"],stimmung:["langeweile","nostalgie"],tropes:["forced-proximity","chosen-one"],trending:false,preorder:false,
+   klappentext:"In der Kleinstadt Derry geschehen alle 27 Jahre schreckliche Dinge. Sieben Kinder treffen auf ein uraltes Böses, das die Gestalt eines Clowns annimmt. Stephen Kings Meisterwerk über Kindheit, Freundschaft und die Natur der Angst.",
+   reviews:[{name:"Tobias H.",avatar:"#881337",sterne:5,text:"Das gruseligste Buch, das ich je gelesen habe."},{name:"Franziska L.",avatar:"#1F2937",sterne:4,text:"Tiefgründig über Freundschaft."},{name:"Marcus B.",avatar:"#4C1D95",sterne:5,text:"King at his absolute best."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=es+stephen+king",color:5},
+
+  {id:"sherlock",titel:"The Adventures of Sherlock Holmes",autor:"Arthur Conan Doyle",genre:["krimi","klassiker"],stimmung:["langeweile","nostalgie"],tropes:[],trending:false,preorder:false,
+   klappentext:"221B Baker Street, London. Sherlock Holmes und Dr. Watson lösen die rätselhaftesten Verbrechen des viktorianischen Englands. Doyles unsterbliche Geschichten begründeten das moderne Krimi-Genre.",
+   reviews:[{name:"Werner F.",avatar:"#374151",sterne:5,text:"Zeitlos. Kein Detektiv kommt je an Holmes heran."},{name:"Ingrid M.",avatar:"#4C1D95",sterne:5,text:"Ich lese diese Geschichten seit 30 Jahren."},{name:"Stefan P.",avatar:"#065F46",sterne:4,text:"Der Beginn von allem."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=adventures+sherlock+holmes",color:5},
+
+  {id:"hailmary",titel:"Project Hail Mary",autor:"Andy Weir",genre:["science-fiction","action","english"],stimmung:["traumhaft","langeweile"],tropes:["chosen-one"],trending:true,preorder:false,
+   klappentext:"Ryland Grace erwacht allein im All, ohne Erinnerungen. Die Sonne stirbt. Er ist der einzige Überlebende einer Selbstmordmission — bis er auf Rocky trifft, ein außerirdisches Wesen, das zum unerwarteten Partner wird.",
+   reviews:[{name:"Thomas B.",avatar:"#1E40AF",sterne:5,text:"Rocky ist der beste außerirdische Charakter der Literaturgeschichte."},{name:"David K.",avatar:"#374151",sterne:5,text:"Wissenschaftlich brillant UND emotional packend."},{name:"Michael R.",avatar:"#065F46",sterne:5,text:"Absolutes Meisterwerk."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=project+hail+mary",color:2},
+
+  {id:"schuld",titel:"Der Vorleser",autor:"Bernhard Schlink",genre:["drama","klassiker"],stimmung:["ruehrselig","nostalgie"],tropes:["forbidden-love"],trending:false,preorder:false,
+   klappentext:"Michael Berg ist 15, als er die Affäre mit der 36-jährigen Hanna beginnt. Jahre später sieht er sie als Angeklagte in einem NS-Prozess wieder. Bernhard Schlinks meistverkaufter Roman verbindet Liebesgeschichte, Schuld und die Aufarbeitung der deutschen Vergangenheit.",
+   reviews:[{name:"Maria K.",avatar:"#4C1D95",sterne:5,text:"Ein Buch, das einen nicht mehr loslässt."},{name:"Jürgen H.",avatar:"#374151",sterne:5,text:"Meisterhaft erzählt und tief berührend."},{name:"Claudia R.",avatar:"#BE185D",sterne:4,text:"Erschütternd ehrlich."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=der+vorleser+schlink",color:4},
+
+  {id:"stolz",titel:"Pride and Prejudice",autor:"Jane Austen",genre:["klassiker","romance"],stimmung:["nostalgie","wohlfühlen"],tropes:["enemy-to-lovers","slow-burn"],trending:false,preorder:false,
+   klappentext:"Die fünf Bennet-Töchter sollen verheiratet werden. Als Mr. Darcy erscheint, scheinen sich Träume zu erfüllen. Doch Elizabeth Bennet lässt sich nicht blenden — bis sie merkt, dass sie sich unsterblich in ihn verliebt hat.",
+   reviews:[{name:"Hannah B.",avatar:"#92400E",sterne:5,text:"Mr. Darcy ist die romantischste Figur der Weltliteratur."},{name:"Julia N.",avatar:"#4C1D95",sterne:5,text:"Der Ursprung aller Romance-Tropen."},{name:"Marie F.",avatar:"#BE185D",sterne:4,text:"Elizabeth ist eine der stärksten weiblichen Figuren."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=pride+and+prejudice+austen",color:3},
+
+  {id:"gatsby",titel:"The Great Gatsby",autor:"F. Scott Fitzgerald",genre:["klassiker","drama"],stimmung:["nostalgie","ruehrselig"],tropes:["forbidden-love","second-chance"],trending:false,preorder:false,
+   klappentext:"New York in den 1920ern. Nick Carraway wird Nachbar des geheimnisvollen Jay Gatsby — reich, glamourös und besessen von einer verlorenen Liebe. Fitzgeralds Meisterwerk über den amerikanischen Traum.",
+   reviews:[{name:"Oliver W.",avatar:"#1E40AF",sterne:5,text:"So wunderschön und tragisch erzählt."},{name:"Sabine M.",avatar:"#374151",sterne:5,text:"Jeder Satz ist Literatur."},{name:"Andreas K.",avatar:"#065F46",sterne:4,text:"Ein Muss für jeden Literaturliebhaber."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=the+great+gatsby+fitzgerald",color:2},
+
+  {id:"educated",titel:"Educated",autor:"Tara Westover",genre:["biografie"],stimmung:["ruehrselig","nostalgie"],tropes:[],trending:true,preorder:false,
+   klappentext:"Tara Westover wuchs ohne Schule, ohne Arzt auf. Mit sechzehn öffnete sie zum ersten Mal ein Schulbuch — mit vierundzwanzig promovierte sie in Harvard. Eine Geschichte über Selbstermächtigung und den Preis der Bildung.",
+   reviews:[{name:"Katrin L.",avatar:"#374151",sterne:5,text:"Eines der beeindruckendsten Bücher, die ich je gelesen habe."},{name:"Sandra H.",avatar:"#4C1D95",sterne:5,text:"Unglaublich, dass das eine wahre Geschichte ist."},{name:"Petra M.",avatar:"#065F46",sterne:4,text:"Berührend, erschreckend und inspirierend."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=educated+tara+westover",color:4},
+
+  {id:"annefrank",titel:"The Diary of a Young Girl",autor:"Anne Frank",genre:["biografie","klassiker"],stimmung:["ruehrselig","nostalgie"],tropes:[],trending:false,preorder:false,
+   klappentext:"Vom 12. Juni 1942 bis zum 1. August 1944 schreibt Anne Frank Tagebuch. Ihre Aufzeichnungen über das Leben im Untergrund sind eines der bewegendsten Dokumente des 20. Jahrhunderts.",
+   reviews:[{name:"Elisabeth K.",avatar:"#4C1D95",sterne:5,text:"Ein Buch, das jeden Menschen berühren muss."},{name:"Werner S.",avatar:"#374151",sterne:5,text:"Unvergesslich und unbedingt lesenswert."},{name:"Monika R.",avatar:"#BE185D",sterne:5,text:"Ein zeitloses Zeugnis menschlicher Stärke."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=tagebuch+anne+frank",color:4},
+
+  {id:"atomic",titel:"Atomic Habits",autor:"James Clear",genre:["sachbuch","english"],stimmung:["langeweile"],tropes:[],trending:false,preorder:false,
+   klappentext:"Kleine Veränderungen, außergewöhnliche Ergebnisse. James Clear zeigt, wie winzige Gewohnheiten sich zu bemerkenswerten Resultaten summieren.",
+   reviews:[{name:"Markus W.",avatar:"#065F46",sterne:5,text:"Hat mein Leben verändert."},{name:"Anna P.",avatar:"#6D28D9",sterne:4,text:"Klar strukturiert und motivierend."},{name:"Oliver K.",avatar:"#374151",sterne:5,text:"Pflichtlektüre für jeden, der etwas verändern möchte."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=atomic+habits+james+clear",color:3},
+
+  {id:"sapiens",titel:"Sapiens",autor:"Yuval Noah Harari",genre:["sachbuch","english"],stimmung:["langeweile","nostalgie"],tropes:[],trending:false,preorder:false,
+   klappentext:"Wie wurde der Homo sapiens zum Herrn der Erde? Yuval Noah Harari erzählt die Geschichte der Menschheit — von der Steinzeit bis zur modernen Gesellschaft.",
+   reviews:[{name:"Thomas F.",avatar:"#1E40AF",sterne:5,text:"Das intelligenteste Buch über die Menschheit."},{name:"Helga M.",avatar:"#374151",sterne:5,text:"Fesselnd von der ersten bis zur letzten Seite."},{name:"Peter K.",avatar:"#065F46",sterne:4,text:"Pflichtlektüre für alle Neugierigen."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=sapiens+harari",color:2},
+
+  {id:"powerless",titel:"Powerless",autor:"Lauren Roberts",genre:["romantasy","fantasy"],stimmung:["traumhaft","langeweile"],tropes:["enemy-to-lovers","forbidden-love","slow-burn"],trending:true,preorder:false,
+   klappentext:"In einer Welt, in der alle Menschen magische Fähigkeiten besitzen, ist Paedyn Gray ein Ausreißer — sie hat keine. Als sie in die Elite-Prüfungen des Königreichs hineingezogen wird, muss sie jeden täuschen.",
+   reviews:[{name:"Lara K.",avatar:"#6D28D9",sterne:5,text:"Der nächste große Romantasy-Hit!"},{name:"Mira S.",avatar:"#BE185D",sterne:5,text:"Kai ist mein neuer Buchboyfriend."},{name:"Jana M.",avatar:"#4C1D95",sterne:4,text:"Wer ACOTAR liebt, wird Powerless lieben."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=powerless+lauren+roberts",color:6},
+
+  {id:"normal",titel:"Normal People",autor:"Sally Rooney",genre:["english","drama","romance"],stimmung:["ruehrselig","wohlfühlen"],tropes:["slow-burn","second-chance"],trending:false,preorder:false,
+   klappentext:"Connell und Marianne wachsen in derselben Kleinstadt auf, aber in verschiedenen Welten. An der Schule sind sie heimliche Liebende. An der Uni verkehren sich die Machtverhältnisse. Sally Rooneys minimalistischer Roman über Liebe, Klasse und Abhängigkeit.",
+   reviews:[{name:"Amy R.",avatar:"#BE185D",sterne:5,text:"So ehrlich und schmerzhaft schön."},{name:"Ben W.",avatar:"#6D28D9",sterne:4,text:"Sally Rooney versteht die Gen-Z wie kein anderer."},{name:"Claire M.",avatar:"#065F46",sterne:5,text:"Ein moderner Klassiker."}],
+   shopUrl:"https://www.thalia.de/shop/home/suche/?sq=normal+people+sally+rooney",color:1},
+
+  {id:"pre1",titel:"House of Salt and Sorrows",autor:"Erin A. Craig",genre:["fantasy","horror"],stimmung:["traumhaft"],tropes:["forbidden-love","chosen-one"],trending:false,preorder:true,preorderDate:"Neuauflage Herbst 2026",
+   klappentext:"Annaleigh lebt mit ihren Schwestern auf einer Insel — bis sie zu sterben beginnen, eine nach der anderen. Eine atmosphärische Gothic-Fantasy.",
+   reviews:[],shopUrl:"https://www.thalia.de/shop/home/suche/?sq=house+of+salt+and+sorrows",color:6},
+
+  {id:"pre2",titel:"The Women",autor:"Kristin Hannah",genre:["drama","biografie"],stimmung:["ruehrselig","nostalgie"],tropes:[],trending:false,preorder:true,preorderDate:"Taschenbuch 2026",
+   klappentext:"1965 meldet sich die junge Frances McGrath als Krankenschwester für den Vietnamkrieg. Kristin Hannah erzählt von mutigen Frauen, die die Geschichte geschrieben haben, aber vergessen wurden.",
+   reviews:[],shopUrl:"https://www.thalia.de/shop/home/suche/?sq=the+women+kristin+hannah",color:4},
+];
+
+// ── STATE ────────────────────────────────────────────
+let merkliste=JSON.parse(localStorage.getItem("lumeniaMerkliste")||"[]");
+let flowState={stimmung:null,genre:null,trope:null,autor:null};
+let flowStep=0;
+let currentView="home";
+let vorschlaege=[];
+const starRatings={};
+
+function saveMerkliste(){localStorage.setItem("lumeniaMerkliste",JSON.stringify(merkliste));}
+function isMerked(id){return merkliste.includes(id);}
+function toggleMerken(id){
+  merkliste=isMerked(id)?merkliste.filter(x=>x!==id):[...merkliste,id];
+  saveMerkliste();updateHeartCount();
+  document.querySelectorAll('.heart-btn[data-id="'+id+'"]').forEach(btn=>{
+    btn.textContent=isMerked(id)?"♥":"♡";
+    btn.classList.toggle("gemerkt",isMerked(id));
+  });
+}
+function updateHeartCount(){document.getElementById("heartCount").textContent=merkliste.length;}
+updateHeartCount();
+
+function buildHeroBooks(){
+  const wrap=document.getElementById("heroBooks");
+  wrap.innerHTML="";
+  // Nimm genau 4 trending Bücher
+  const picks=buecher.filter(b=>b.trending).slice(0,4);
+  picks.forEach(b=>{
+    const [c1,c2]=coverColors[b.color];
+    const div=document.createElement("div");
+    div.className="hero-book";
+    div.style.background="linear-gradient(160deg,"+c1+","+c2+")";
+    const url=getCoverUrl(b.id);
+    if(url){
+      const img=document.createElement("img");
+      img.onload=()=>{div.style.background="#1a0f35";div.appendChild(img);};
+      img.onerror=()=>{};
+      img.src=url;
+    }
+    wrap.appendChild(div);
+  });
+}
+buildHeroBooks();
+
+function navAction(v){
+  closeDetail();
+  if(v==="home")goHome();
+  else if(v==="find")handleFindClick();
+  else if(v==="wish")showView("wish");
+}
+
+function showView(v){
+  currentView=v;
+  ["homeView","findView","wishView"].forEach(id=>document.getElementById(id).style.display="none");
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  if(v==="home"){
+    document.getElementById("homeView").style.display="block";
+    document.getElementById("navHome").classList.add("active");
+  }else if(v==="find"){
+    document.getElementById("findView").style.display="block";
+    document.getElementById("navFind").classList.add("active");
+    renderFlowStep();
+  }else if(v==="wish"){
+    document.getElementById("wishView").style.display="block";
+    document.getElementById("navWish").classList.add("active");
+    buildWishlist();
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function goHome(){showView("home");document.getElementById("browseSection").style.display="none";}
+function showBrowse(){showView("home");document.getElementById("browseSection").style.display="block";buildTrending();buildPreorder();setTimeout(()=>document.getElementById("browseSection").scrollIntoView({behavior:"smooth"}),100);}
+function handleFindClick(){document.getElementById("findModal").classList.add("open");}
+function closeFindModal(){document.getElementById("findModal").classList.remove("open");}
+
+function buildTrending(){
+  const grid=document.getElementById("trendGrid");grid.innerHTML="";
+  buecher.filter(b=>b.trending).forEach((b,i)=>{const k=createCard(b);k.style.animationDelay=(i*.05)+"s";grid.appendChild(k);});
+}
+function buildPreorder(){
+  const grid=document.getElementById("preorderGrid");grid.innerHTML="";
+  buecher.filter(b=>b.preorder).forEach((b,i)=>{const k=createCard(b,true);k.style.animationDelay=(i*.05)+"s";grid.appendChild(k);});
+}
+
+function createCard(b,isPreorder=false){
+  const [c1,c2]=coverColors[b.color];
+  const karte=document.createElement("div");
+  karte.className="buchkarte"+(isPreorder?" preorder":"");
+  const merked=isMerked(b.id);
+
+  const coverWrap=document.createElement("div");
+  coverWrap.className="cover-wrap";
+  coverWrap.style.background="linear-gradient(160deg,"+c1+","+c2+")";
+  const url=getCoverUrl(b.id);
+  if(url){
+    const img=document.createElement("img");
+    img.onload=()=>{coverWrap.style.background="#1a0f35";coverWrap.appendChild(img);};
+    img.onerror=()=>{};
+    img.src=url;
+  }
+
+  if(isPreorder){const badge=document.createElement("div");badge.className="preorder-badge";badge.textContent="Vorbestellung · "+b.preorderDate;karte.appendChild(badge);}
+
+  const heartBtn=document.createElement("button");
+  heartBtn.className="heart-btn"+(merked?" gemerkt":"");
+  heartBtn.dataset.id=b.id;
+  heartBtn.textContent=merked?"♥":"♡";
+
+  const body=document.createElement("div");
+  body.className="buch-body";
+  body.innerHTML='<span class="buch-tag">'+b.genre[0]+'</span><div class="buch-titel">'+b.titel+'</div><div class="buch-autor">'+b.autor+'</div>';
+
+  karte.appendChild(coverWrap);
+  karte.appendChild(heartBtn);
+  karte.appendChild(body);
+  heartBtn.addEventListener("click",e=>{e.stopPropagation();toggleMerken(b.id);if(currentView==="wish")buildWishlist();});
+  karte.addEventListener("click",()=>openDetail(b));
+  return karte;
+}
+
+function buildWishlist(){
+  const grid=document.getElementById("wishGrid");
+  const list=buecher.filter(b=>isMerked(b.id));
+  if(!list.length){grid.innerHTML='<p class="leer-msg">Noch keine Bücher gemerkt — klick auf das Herz.</p>';return;}
+  grid.innerHTML="";list.forEach(b=>grid.appendChild(createCard(b)));
+}
+
+function buildRegal(b,c1,c2){
+  const f=[["#4C1D95","#6D28D9"],["#9D174D","#BE185D"],["#1E40AF","#2563EB"],["#065F46","#059669"],["#92400E","#D97706"],["#374151","#6B7280"],["#831843","#DB2777"],["#1E3A5F","#3B82F6"]];
+  let html="";
+  for(let i=0;i<11;i++){
+    const h=i===5;
+    const c=f[i%f.length];
+    const w=h?72:Math.floor(Math.random()*22+32);
+    const ht=h?210:Math.floor(Math.random()*65+110);
+    const bg=h?"linear-gradient(160deg,"+c1+","+c2+")":"linear-gradient(160deg,"+c[0]+","+c[1]+")";
+    const ex=h?"transform:translateY(-36px) scale(1.12);box-shadow:0 28px 55px rgba(0,0,0,.55);":"";
+    html+='<div style="flex-shrink:0;width:'+w+'px;height:'+ht+'px;background:'+bg+';border-radius:3px 6px 6px 3px;'+ex+'transition:all .5s;"></div>';
+  }
+  return '<div style="display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 60px);padding:2rem;"><div style="width:100%;max-width:900px;"><div style="display:flex;align-items:flex-end;gap:6px;padding:0 20px;height:240px;overflow:hidden;">'+html+'</div><div style="width:100%;height:14px;background:linear-gradient(180deg,#6B4C2A,#4A3018);border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.5);"></div></div></div>';
+}
+
+function openDetail(b){
+  const detail=document.getElementById("detailView");
+  const backdrop=document.getElementById("detailBackdrop");
+  const inner=document.getElementById("detailInner");
+  const scroll=document.getElementById("detailScroll");
+  const [c1,c2]=coverColors[b.color];
+  const coverUrl=getCoverUrl(b.id);
+
+  // Regal: dunkler neutraler Hintergrund
+  backdrop.style.backgroundImage="";
+  backdrop.style.background="#0D0818";
+  backdrop.style.filter="none";
+  backdrop.style.transform="none";
+
+  detail.classList.remove("light");
+  detail.classList.add("active");
+  scroll.scrollTop=0;
+  inner.innerHTML=buildRegal(b,c1,c2);
+
+  setTimeout(()=>{
+    // Helles Design + Cover im Backdrop erst jetzt
+    detail.classList.add("light");
+    if(coverUrl){
+      const t=new Image();
+      t.onload=()=>{
+        backdrop.style.backgroundImage="url("+coverUrl+")";
+        backdrop.style.backgroundSize="cover";
+        backdrop.style.backgroundPosition="center top";
+        backdrop.style.background="";
+      };
+      t.src=coverUrl;
+    }
+    buildDetailContent(b,inner);
+    scroll.scrollTop=0;
+  },1400);
+}
+
+function closeDetail(){
+  const detail=document.getElementById("detailView");
+  detail.classList.remove("active","light");
+  const backdrop=document.getElementById("detailBackdrop");
+  backdrop.style.backgroundImage="";
+  backdrop.style.background="";
+  if(currentView==="wish")buildWishlist();
+}
+
+function buildDetailContent(b,inner){
+  const [c1,c2]=coverColors[b.color];
+  const coverUrl=getCoverUrl(b.id);
+  const tropeBadges=b.tropes.map(id=>{const t=tropes.find(x=>x.id===id);return t?'<span class="detail-trope-badge">'+t.name+'</span>':"";}).join("");
+  const genreTags=b.genre.map(g=>'<span class="detail-tag">'+g+'</span>').join("");
+  const merked=isMerked(b.id);
+  const rev=b.reviews.map(r=>'<div class="review-card"><div class="review-top"><div class="review-avatar" style="background:'+r.avatar+'">'+r.name[0]+'</div><span class="review-name">'+r.name+'</span><span class="review-stars">'+"⭐".repeat(r.sterne)+'</span></div><p class="review-text">'+r.text+'</p></div>').join("");
+
+  inner.innerHTML=
+    '<div class="detail-cover-box">'
+    +'<div class="detail-cover-img-wrap" id="dcWrap_'+b.id+'" style="background:#1a0f35;"></div>'
+    +'<div class="detail-cover-meta"><div class="detail-cover-title">'+b.titel+'</div><div class="detail-cover-autor">von '+b.autor+'</div></div>'
+    +'</div>'
+    +'<div class="detail-content">'
+    +'<div class="detail-tags">'+genreTags+tropeBadges+'</div>'
+    +'<p class="klappentext-label">Klappentext</p>'
+    +'<p class="klappentext">'+b.klappentext+'</p>'
+    +'<div class="shop-btns">'
+    +'<a class="shop-btn neu" href="'+b.shopUrl+'" target="_blank">Bei Thalia kaufen</a>'
+    +'<button class="shop-btn merken-btn'+(merked?" gemerkt":"")+'" id="dHeart_'+b.id+'" onclick="toggleMerken(\''+b.id+'\');this.classList.toggle(\'gemerkt\');this.textContent=this.classList.contains(\'gemerkt\')?\'♥ Gemerkt\':\'♡ Merken\'">'+(merked?"♥ Gemerkt":"♡ Merken")+'</button>'
+    +'</div>'
+    +'<div class="reviews-section">'
+    +'<p class="reviews-label">Leserstimmen</p>'
+    +'<div id="reviewsList_'+b.id+'">'+(rev||'<p style="color:rgba(240,235,248,.4);font-style:italic;font-size:.85rem">Noch keine Bewertungen.</p>')+'</div>'
+    +'<div class="comment-form">'
+    +'<p class="comment-form-title">Eigene Bewertung schreiben</p>'
+    +'<input class="comment-name-input" id="cName_'+b.id+'" placeholder="Dein Name">'
+    +'<div class="stars-select" id="stars_'+b.id+'">'
+    +'<button class="star-btn" data-v="1" onclick="setStar(\''+b.id+'\',1)">★</button>'
+    +'<button class="star-btn" data-v="2" onclick="setStar(\''+b.id+'\',2)">★</button>'
+    +'<button class="star-btn" data-v="3" onclick="setStar(\''+b.id+'\',3)">★</button>'
+    +'<button class="star-btn" data-v="4" onclick="setStar(\''+b.id+'\',4)">★</button>'
+    +'<button class="star-btn" data-v="5" onclick="setStar(\''+b.id+'\',5)">★</button>'
+    +'</div>'
+    +'<textarea class="comment-textarea" id="cText_'+b.id+'" placeholder="Deine Meinung zum Buch …"></textarea>'
+    +'<button class="comment-submit" onclick="submitComment(\''+b.id+'\')">Bewertung senden</button>'
+    +'<p class="comment-success" id="cOk_'+b.id+'">Danke für deine Bewertung!</p>'
+    +'</div></div></div>';
+
+  if(coverUrl){
+    const wrap=document.getElementById("dcWrap_"+b.id);
+    if(wrap){
+      const img=document.createElement("img");
+      img.onload=()=>{wrap.style.background="#1a0f35";wrap.appendChild(img);};
+      img.onerror=()=>{};
+      img.src=coverUrl;
+    }
+  }
+}
+
+function setStar(id,val){
+  starRatings[id]=val;
+  document.querySelectorAll("#stars_"+id+" .star-btn").forEach(btn=>btn.classList.toggle("on",parseInt(btn.dataset.v)<=val));
+}
+
+function submitComment(id){
+  const nameEl=document.getElementById("cName_"+id);
+  const textEl=document.getElementById("cText_"+id);
+  const name=nameEl?nameEl.value.trim():"";
+  const text=textEl?textEl.value.trim():"";
+  const sterne=starRatings[id]||5;
+  if(!name||!text)return;
+  const b=buecher.find(x=>x.id===id);
+  if(b)b.reviews.push({name,avatar:"#6D28D9",sterne,text});
+  const list=document.getElementById("reviewsList_"+id);
+  if(list){
+    const card=document.createElement("div");
+    card.className="review-card";card.style.animation="fadeIn .4s ease";
+    card.innerHTML='<div class="review-top"><div class="review-avatar" style="background:#6D28D9">'+name[0]+'</div><span class="review-name">'+name+'</span><span class="review-stars">'+"⭐".repeat(sterne)+'</span></div><p class="review-text">'+text+'</p>';
+    list.appendChild(card);
+  }
+  if(nameEl)nameEl.value="";
+  if(textEl)textEl.value="";
+  starRatings[id]=0;
+  document.querySelectorAll("#stars_"+id+" .star-btn").forEach(b=>b.classList.remove("on"));
+  const ok=document.getElementById("cOk_"+id);
+  if(ok){ok.style.display="block";setTimeout(()=>ok.style.display="none",3000);}
+}
+
+const stimmungen=[
+  {id:"traumhaft",label:"In traumhafte Welten flüchten"},
+  {id:"langeweile",label:"Gegen Langeweile"},
+  {id:"lachen",label:"Lust auf Lachen"},
+  {id:"ruehrselig",label:"Lust auf Rührseliges"},
+  {id:"wohlfühlen",label:"Zum Wohlfühlen"},
+  {id:"nostalgie",label:"Für die Nostalgie"},
+];
+const alleGenres=["Fantasy","Romantasy","Romance","Dark Romance","New Adult","Sport Romance","Thriller","Horror","Krimi","Action","Drama","Klassiker","Biografien","Sachbuch","Science-Fiction","English"];
+
+function stimmungToGenres(s){
+  const map={traumhaft:["Fantasy","Romantasy","Science-Fiction","Dark Romance"],langeweile:["Thriller","Action","Science-Fiction","Horror","Krimi"],lachen:["Romance","New Adult","Sport Romance","English"],ruehrselig:["Drama","Romance","Biografien","Klassiker"],wohlfühlen:["Romance","Romantasy","New Adult","Sachbuch"],nostalgie:["Klassiker","Drama","Biografien","Fantasy"]};
+  return s?(map[s]||alleGenres):alleGenres;
+}
+
+function startFlow(){flowState={stimmung:null,genre:null,trope:null,autor:null};flowStep=0;showView("find");}
+
+function renderFlowStep(){
+  const steps=["stimmung","genre","trope","autor","summary"];
+  document.getElementById("flowProgress").innerHTML=steps.map((_,i)=>'<div class="flow-dot '+(i<flowStep?"done":i===flowStep?"active":"")+'"></div>').join("");
+  const card=document.getElementById("flowCard");
+  if(flowStep===0)renderStimmung(card);
+  else if(flowStep===1)renderGenre(card);
+  else if(flowStep===2)renderTrope(card);
+  else if(flowStep===3)renderAutor(card);
+  else renderSummary(card);
+}
+
+function renderStimmung(card){
+  card.innerHTML='<p class="flow-step-label">Schritt 1 von 4 — Stimmung</p><h2 class="flow-q">Wie ist deine Stimmung heute?</h2><p class="flow-sub">Wähle eine Stimmung — oder überspringe diesen Schritt.</p><div class="flow-options" id="fOpts">'+stimmungen.map(s=>'<button class="flow-opt'+(flowState.stimmung===s.id?" selected":"")+'" data-val="'+s.id+'">'+s.label+'</button>').join("")+'</div><div class="flow-btns"><button class="flow-next" onclick="flowStep++;renderFlowStep()">Weiter</button><button class="flow-skip" onclick="flowState.stimmung=null;flowStep++;renderFlowStep()">Überspringen</button></div>';
+  card.querySelectorAll("#fOpts .flow-opt").forEach(btn=>btn.addEventListener("click",()=>{card.querySelectorAll("#fOpts .flow-opt").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");flowState.stimmung=btn.dataset.val;}));
+}
+
+function renderGenre(card){
+  const showAll=card.dataset.showAll==="true";
+  const genres=(!flowState.stimmung||showAll)?alleGenres:stimmungToGenres(flowState.stimmung);
+  card.innerHTML='<p class="flow-step-label">Schritt 2 von 4 — Genre</p><h2 class="flow-q">Welches Genre spricht dich an?</h2><p class="flow-sub">'+(flowState.stimmung&&!showAll?"Passend zu deiner Stimmung vorgeschlagen.":"Alle verfügbaren Genres.")+'</p><div class="flow-options" id="fOpts">'+genres.map(g=>'<button class="flow-opt'+(flowState.genre===g.toLowerCase().replace(/ /g,"-")?" selected":"")+'" data-val="'+g.toLowerCase().replace(/ /g,"-")+'">'+g+'</button>').join("")+'</div><div class="flow-btns"><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="flow-next" onclick="flowStep++;renderFlowStep()">Weiter</button>'+(flowState.stimmung&&!showAll?'<button class="flow-skip" onclick="document.getElementById(\'flowCard\').dataset.showAll=\'true\';renderFlowStep()">Alle Genres</button>':"")+'</div><button class="flow-skip" onclick="flowState.genre=null;flowStep++;renderFlowStep()">Überspringen</button></div>';
+  card.querySelectorAll("#fOpts .flow-opt").forEach(btn=>btn.addEventListener("click",()=>{card.querySelectorAll("#fOpts .flow-opt").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");flowState.genre=btn.dataset.val;}));
+}
+
+function renderTrope(card){
+  const relevant=flowState.genre?tropes.filter(t=>t.genres.includes(flowState.genre)):tropes;
+  const notFit=flowState.genre?tropes.filter(t=>!t.genres.includes(flowState.genre)):[];
+  card.innerHTML='<p class="flow-step-label">Schritt 3 von 4 — Trope</p><h2 class="flow-q">Welcher Trope gefällt dir?</h2><p class="flow-sub">Tropes sind wiederkehrende Erzählmuster in Büchern.</p><div class="flow-options" id="fOpts">'+relevant.map(t=>'<button class="flow-opt'+(flowState.trope===t.id?" selected":"")+'" data-val="'+t.id+'" title="'+t.desc+'">'+t.name+'</button>').join("")+'</div>'+(notFit.length&&flowState.genre?'<p class="warning-text">Diese Tropes passen weniger zu '+flowState.genre+':</p><div class="flow-options" style="opacity:.4;pointer-events:none">'+notFit.map(t=>'<button class="flow-opt">'+t.name+'</button>').join("")+'</div>':"")+'<div class="flow-btns"><button class="flow-next" onclick="flowStep++;renderFlowStep()">Weiter</button><button class="flow-skip" onclick="flowState.trope=null;flowStep++;renderFlowStep()">Überspringen</button></div>';
+  card.querySelectorAll("#fOpts .flow-opt").forEach(btn=>btn.addEventListener("click",()=>{card.querySelectorAll("#fOpts .flow-opt").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");flowState.trope=btn.dataset.val;}));
+}
+
+function renderAutor(card){
+  card.innerHTML='<p class="flow-step-label">Schritt 4 von 4 — Autor</p><h2 class="flow-q">Hast du einen Lieblingsautor?</h2><p class="flow-sub">Gib einen Namen ein oder schlage einen neuen Autor vor.</p><input class="flow-input" id="autorKnown" placeholder="Bekannter Autor suchen …" value="'+(flowState.autor||"")+'"><p style="font-size:.8rem;color:var(--muted);margin-bottom:.7rem">Autor nicht dabei? Hier vorschlagen:</p><input class="flow-input" id="autorNew" placeholder="Neuen Autor vorschlagen …"><div id="vorschlagMsg"></div><div class="flow-btns"><div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="flow-next" onclick="const v=document.getElementById(\'autorKnown\').value.trim();if(v)flowState.autor=v;flowStep=4;renderFlowStep()">Weiter</button><button class="flow-skip" style="border-color:var(--accent);color:var(--accent)" onclick="submitVorschlag()">Vorschlag senden</button></div><button class="flow-skip" onclick="flowState.autor=null;flowStep=4;renderFlowStep()">Überspringen</button></div>';
+}
+
+function submitVorschlag(){
+  const el=document.getElementById("autorNew");
+  const val=el?el.value.trim():"";
+  if(!val)return;
+  vorschlaege.push(val);
+  document.getElementById("vorschlagMsg").innerHTML='<p style="font-size:.8rem;color:var(--accent);margin:.5rem 0">"'+val+'" wurde als Vorschlag gespeichert. Danke!</p>';
+  el.value="";
+}
+
+function renderSummary(card){
+  const rows=[{key:"Stimmung",val:flowState.stimmung?stimmungen.find(s=>s.id===flowState.stimmung)?.label:null},{key:"Genre",val:flowState.genre},{key:"Trope",val:flowState.trope?tropes.find(t=>t.id===flowState.trope)?.name:null},{key:"Autor",val:flowState.autor}];
+  card.innerHTML='<p class="flow-step-label">Zusammenfassung</p><h2 class="flow-q">Deine Auswahl</h2><p class="flow-sub">Alles auf einen Blick — starte jetzt deine Suche.</p><div class="summary-grid">'+rows.map(r=>'<div class="summary-row"><span class="summary-key">'+r.key+'</span><span class="summary-val'+(r.val?"":" none")+'">'+(r.val||"Keine Auswahl")+'</span></div>').join("")+'</div><div class="flow-btns"><button class="flow-next" style="font-size:.92rem;padding:.7rem 2rem" onclick="runSearch()">Suche starten</button><button class="flow-skip" onclick="flowStep=0;renderFlowStep()">Von vorne</button></div>';
+}
+
+function runSearch(){
+  const autorQ=(flowState.autor||"").toLowerCase();
+  const gefiltert=buecher.filter(b=>{
+    if(b.preorder)return false;
+    return(!flowState.stimmung||b.stimmung.includes(flowState.stimmung))&&(!flowState.genre||b.genre.includes(flowState.genre))&&(!flowState.trope||b.tropes.includes(flowState.trope))&&(!autorQ||b.autor.toLowerCase().includes(autorQ));
+  });
+  goHome();
+  document.getElementById("browseSection").style.display="block";
+  document.getElementById("trendTitle").innerHTML='Deine <em>Empfehlungen</em>';
+  const grid=document.getElementById("trendGrid");grid.innerHTML="";
+  document.getElementById("preorderGrid").innerHTML="";
+  if(!gefiltert.length){grid.innerHTML='<p class="leer-msg">Keine Bücher gefunden — versuch eine andere Kombination.</p>';}
+  else{gefiltert.forEach((b,i)=>{const k=createCard(b);k.style.animationDelay=(i*.05)+"s";grid.appendChild(k);});}
+  setTimeout(()=>document.getElementById("browseSection").scrollIntoView({behavior:"smooth"}),100);
+}
+
+const legalTexte={
+  impressum:'<h2>Impressum</h2><h3>Angaben gemäß § 5 TMG</h3><p>Lumenia GmbH (fiktiv)<br>Lesestraße 12, 80333 München</p><h3>Vertreten durch</h3><p>Anna Musterfrau (fiktive Geschäftsführerin)</p><h3>Kontakt</h3><p>E-Mail: hello@lumenia.de<br>Tel: +49 89 123456 (fiktiv)</p><h3>Hinweis</h3><p>Dies ist ein fiktives Prüfungsprojekt. Alle Angaben sind erfunden.</p>',
+  datenschutz:'<h2>Datenschutzerklärung</h2><h3>1. Verantwortlicher</h3><p>Lumenia GmbH (fiktiv), Lesestraße 12, 80333 München</p><h3>2. Datenerhebung</h3><p>Diese Website speichert ausschließlich lokale Merklisten-Daten im Browser (localStorage). Keine personenbezogenen Daten werden übertragen.</p><h3>3. Cookies</h3><p>Keine Tracking-Cookies.</p><h3>4. Deine Rechte</h3><p>Gespeicherte Daten können jederzeit durch Leeren des localStorage gelöscht werden.</p><h3>Hinweis</h3><p>Dies ist ein fiktives Prüfungsprojekt.</p>',
+};
+function showLegal(type){document.getElementById("legalContent").innerHTML=legalTexte[type]||"";document.getElementById("legalModal").classList.add("open");}
+function closeLegalModal(){document.getElementById("legalModal").classList.remove("open");}
+  </script>
+</body>
+</html>
